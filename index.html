@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doberman Seguridad Inteligente · Vista previa · PRAXIS</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#0B0B0B;--nv2:#161616;--bl:#D21D14;--bl2:#FFF6D6;--cy:#F6C920;--rd:#D21D14;--gr:#F7F7F5;--gr2:#EAEAE6;--mu:#55554F;--ln:#E6E6E1;--ink:#0B0B0B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#E4E7EC;-webkit-font-smoothing:antialiased;touch-action:manipulation}
+svg{display:block}
+/* ---------- barra PRAXIS ---------- */
+.tool{position:fixed;inset:0 0 auto 0;height:58px;z-index:50;background:#0F1B2E;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:14px}
+.tool b{font:800 14px Montserrat;letter-spacing:.18em}
+.tool b span{font:400 13px Inter;letter-spacing:.02em;opacity:.65;margin-left:12px}
+.seg{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px}
+.seg button{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:7px 16px;border-radius:999px;font:500 13px Inter;color:#C9D3E3}
+.seg button.on{background:#fff;color:#0F1B2E}
+.seg.pg button{padding:7px 14px}
+.stage{position:fixed;inset:58px 0 0 0;display:flex;justify-content:center;align-items:flex-start;padding:22px;overflow:hidden}
+.device{width:100%;max-width:1360px;height:100%;background:#fff;border-radius:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column;transition:max-width .5s cubic-bezier(.2,.8,.2,1),border-radius .5s}
+.chrome{height:38px;flex:none;background:#F1F1F1;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #E2E2E2}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#D8D8D8}
+.chrome .url{margin-left:14px;flex:1;max-width:420px;height:24px;border-radius:7px;background:#fff;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:12px;color:#777}
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth}
+.device.mob{max-width:390px;border-radius:44px;border:10px solid #111;height:min(100%,844px)}
+.device.mob .chrome{display:none}
+@media (max-width:760px){
+  .tool{height:52px;padding:0 12px}.tool b span{display:none}
+  .stage{inset:52px 0 0 0;padding:0}.device,.device.mob{max-width:none;border-radius:0;border:0;height:100%}
+  .chrome,.seg:not(.pg){display:none}
+}
+/* ---------- sitio ---------- */
+.site{container-type:inline-size;background:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.kick{font:700 11px Montserrat;letter-spacing:.24em;text-transform:uppercase;color:var(--bl);margin-bottom:10px}
+.h2{font:900 40px/1.05 Montserrat;text-transform:uppercase;color:var(--ink);letter-spacing:-.01em}
+.h2 em{font-style:normal;color:var(--bl)}
+.sub{font-size:16px;line-height:1.65;color:var(--mu);margin-top:14px;max-width:520px;font-weight:300}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 30px;border-radius:10px;font:800 12.5px Montserrat;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;background:var(--bl);color:#fff;border:0}
+.btn svg{width:18px;height:18px}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.btn.k{background:var(--nv);color:#fff}
+.btn.cy{background:var(--cy);color:var(--nv)}
+.btn.wsp{background:#1DA851}
+.sec{padding:84px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:30px;gap:20px}
+.link{font:800 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--bl);padding-bottom:3px;white-space:nowrap}
+/* logo */
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo img{width:54px;height:54px;border-radius:50%;display:block}
+.logo b{font:900 20px/1 Montserrat;letter-spacing:.02em;display:block}
+.logo small{font:700 9.5px Montserrat;letter-spacing:.26em;color:var(--bl);display:block;margin-top:4px}
+/* anuncio */
+.ann{background:var(--nv);color:#fff;height:36px;overflow:hidden;position:relative}
+.ann-t{display:flex;flex-direction:column;animation:ann 12s infinite}
+.ann-t div{height:36px;display:flex;align-items:center;justify-content:center;gap:10px;font:600 11.5px Montserrat;letter-spacing:.14em;text-transform:uppercase}
+.ann-t svg{width:15px;height:15px;color:var(--cy)}
+@keyframes ann{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-36px)}66%,94%{transform:translateY(-72px)}100%{transform:translateY(-108px)}}
+/* encabezado */
+.hdr{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.hdr .wrap{height:80px;display:flex;align-items:center;gap:30px}
+.nav{display:flex;gap:26px;margin-left:auto;font:800 11.5px Montserrat;letter-spacing:.12em;text-transform:uppercase}
+.nav a{color:var(--ink);text-decoration:none}
+.nav a.hot{color:var(--rd)}
+.ico{display:flex;gap:16px;margin-left:24px}
+.ico svg{width:22px;height:22px}
+.cart{position:relative}.cart b{position:absolute;top:-6px;right:-8px;background:var(--bl);color:#fff;font:700 10px Inter;width:17px;height:17px;border-radius:50%;display:grid;place-items:center}
+.burger{display:none;width:24px;height:24px}
+/* banner: fondo tecnológico a lo ancho, texto al costado (estilo Sky Porto) */
+.hero{position:relative;height:620px;overflow:hidden;background:radial-gradient(900px 520px at 78% 50%,#0B3E9A 0%,rgba(11,62,154,0) 70%),radial-gradient(500px 340px at 92% 12%,rgba(39,196,255,.35),rgba(39,196,255,0) 70%),linear-gradient(110deg,#040B1D 0%,#07122B 45%,#0A1F4D 100%);color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(39,196,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(39,196,255,.07) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(90deg,transparent 30%,#000 75%)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
+.hero .kick{color:var(--cy)}
+.hero h1{font:900 50px/1.02 Montserrat;text-transform:uppercase;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--cy)}
+.hero p{font-size:17px;line-height:1.6;max-width:440px;margin-top:20px;color:#C9D4EA;font-weight:300}
+.hero .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.chips{display:flex;gap:18px;margin-top:32px;flex-wrap:wrap;font:700 10.5px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:#AFC0DE}
+.chips span{display:flex;align-items:center;gap:8px}
+.chips span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.stack{position:relative;height:460px}
+.stack figure{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12);background:#0A1530}
+.stack img,.stack video{width:100%;height:100%;object-fit:cover;display:block}
+.stack .f1{width:270px;height:330px;left:6%;top:70px;transform:rotate(-7deg);animation:fl 7s ease-in-out infinite}
+.stack .f2{width:300px;height:370px;left:34%;top:30px;z-index:2;animation:fl 7s ease-in-out -2.3s infinite}
+.stack .f3{width:250px;height:300px;right:0;top:120px;transform:rotate(6deg);animation:fl 7s ease-in-out -4.6s infinite}
+.stack figcaption{position:absolute;left:12px;bottom:12px;background:rgba(7,18,43,.85);backdrop-filter:blur(6px);color:#fff;font:700 10.5px Montserrat;letter-spacing:.1em;text-transform:uppercase;padding:8px 11px;border-radius:999px;display:flex;gap:7px;align-items:center}
+.stack figcaption:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cy)}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -12px}}
+/* beneficios: banda que corre sola (estilo Aurel, en azul) */
+.band{background:var(--bl);color:#fff;padding:20px 0;overflow:hidden}
+.band-t{display:flex;gap:56px;width:max-content;animation:mq 34s linear infinite}
+.band-i{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.band-i i{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--bl);display:grid;place-items:center;flex:none}
+.band-i i svg{width:22px;height:22px}
+.band-i b{font:800 13px Montserrat;letter-spacing:.08em;text-transform:uppercase;display:block}
+.band-i small{font-size:12.5px;color:#D3E2FA}
+/* categorías */
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.cat{position:relative;display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;background:var(--gr)}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,18,43,.9) 0%,rgba(7,18,43,0) 55%)}
+.cat div{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.cat b{font:900 17px/1.05 Montserrat;text-transform:uppercase}
+.cat small{display:block;font:500 11.5px Inter;opacity:.85;margin-top:5px;text-transform:none}
+.cat span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bl);display:grid;place-items:center}
+.cat span svg{width:15px;height:15px}
+/* carrusel de productos (estilo Sky Porto: título a la izquierda, flechas) */
+.car{display:grid;grid-template-columns:240px 1fr;gap:30px;align-items:start}
+.car-h .cnt{font:600 13px Inter;color:var(--mu);margin-bottom:10px}
+.car-h .h2{font-size:34px}
+.car-h .sub{font-size:14.5px}
+.arr{display:flex;gap:10px;margin-top:22px}
+.arr button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center}
+.arr button svg{width:18px;height:18px}
+.arr button:last-child{background:var(--ink);color:#fff}
+.car-h .link{display:inline-block;margin-top:26px}
+.trk{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.trk::-webkit-scrollbar{display:none}
+.trk .card{scroll-snap-align:start}
+.card{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;background:var(--gr);border-radius:16px;padding:10px 10px 14px}
+.card .ph{position:relative;aspect-ratio:1;overflow:hidden;background:#fff;border-radius:12px}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;bottom:10px;left:10px;z-index:2;background:#fff;color:var(--ink);font:700 10px Inter;padding:5px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.rib{position:absolute;top:18px;right:-34px;z-index:2;width:130px;text-align:center;transform:rotate(45deg);background:var(--rd);color:#fff;font:800 10.5px Montserrat;letter-spacing:.06em;padding:5px 0}
+.card h3{font:700 13.5px/1.3 Montserrat;margin:12px 4px 0}
+.card .lb{font-size:12px;color:var(--mu);margin:3px 4px 0}
+.pr{margin:10px 4px 12px;display:grid;gap:4px}
+.pr b{font:800 19px Montserrat}
+.pr b s{font:500 13px Inter;color:#9AA3B2;margin-left:6px}
+.pr .tr{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--bl);font-weight:600}
+.pr .tr i{white-space:nowrap;font-style:normal;background:var(--bl);color:#fff;font:800 10px Montserrat;padding:3px 7px;letter-spacing:.04em;border-radius:5px}
+.pr .cu{font-size:12px;color:var(--mu)}
+.vp{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;margin:auto 4px 0;border-radius:9px;background:var(--nv);color:#fff;font:800 11px Montserrat;letter-spacing:.1em;text-transform:uppercase}
+.vp svg{width:15px;height:15px}
+.nota{margin-top:26px;font-size:12px;color:var(--mu);display:flex;gap:8px;align-items:center}
+.nota svg{width:15px;height:15px;flex:none}
+/* problema-solución: video de fondo a lo ancho, texto al medio */
+.ps{position:relative;overflow:hidden;isolation:isolate;background:var(--nv);color:#fff;padding:120px 0}
+.ps-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.ps-bm{display:none}
+.ps:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(7,18,43,.62) 0%,rgba(7,18,43,.38) 75%),linear-gradient(0deg,rgba(7,18,43,.25),rgba(7,18,43,.25))}
+.ps-c{text-align:center;display:flex;flex-direction:column;align-items:center}
+.ps .kick{color:var(--cy)}
+.ps .h2{color:#fff;font-size:48px;max-width:760px;text-shadow:0 2px 24px rgba(0,0,0,.5)}.ps .h2 em{color:var(--cy)}
+.ps .sub{color:#EEF2FA;margin:16px auto 0;max-width:560px;font-weight:400;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.ps-l{display:flex;gap:12px 26px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.ps-l div{display:flex;gap:10px;align-items:center;font-size:15px;color:#EEF2FA}
+.ps-l i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--cy);color:var(--nv);display:grid;place-items:center}
+.ps-l i svg{width:13px;height:13px}
+.ps .btn{margin-top:30px}
+/* reseñas de Google */
+.gsum{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:18px 24px;margin-bottom:26px}
+.gsum .gl{width:38px;height:38px}
+.gsum .gn{font:800 40px/1 Montserrat}
+.gsum .gt{font-size:13px;color:var(--mu)}
+.gsum .gt b{display:block;color:var(--ink);font:700 15px Inter;margin-bottom:3px}
+.gsum .btn{margin-left:auto;height:46px;font-size:11.5px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.st{display:flex;gap:2px;color:#FBBC04}.st svg{width:16px;height:16px}
+.marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mt{display:flex;gap:16px;width:max-content;animation:mq 46s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.gr{width:330px;flex:none;border:1px solid var(--ln);padding:22px;background:#fff;border-radius:14px;display:flex;flex-direction:column}
+.gr-h{display:flex;align-items:center;gap:11px}
+.gr-h i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 16px Inter;font-style:normal;flex:none}
+.gr-h b{font:600 14px Inter;display:block}
+.gr-h small{font-size:12px;color:var(--mu)}
+.gr-h .g{margin-left:auto;width:20px;height:20px}
+.gr .st{margin-top:14px}
+.gr p{margin-top:10px;font-size:14px;line-height:1.6;color:#3D4454}
+.tnote{text-align:center;font-size:12px;color:var(--mu);margin-top:20px}
+/* imagen + texto x2 (estructura 3) */
+.it-row{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.it-row+.it-row{margin-top:80px}
+.it-row.rev .it-img{order:-1}
+.it-img{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--gr)}
+.it-img img{width:100%;height:100%;object-fit:cover;display:block}
+.it-img span{position:absolute;right:14px;top:14px;background:var(--nv);color:#fff;font:800 10.5px Montserrat;letter-spacing:.1em;text-transform:uppercase;padding:9px 13px;border-radius:999px}
+.it-txt .btn{margin-top:26px}
+.it-l{display:grid;gap:10px;margin-top:20px}
+.it-l div{display:flex;gap:12px;align-items:center;font-size:15px}
+.it-l i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bl2);color:var(--bl);display:grid;place-items:center}
+.it-l i svg{width:14px;height:14px}
+/* faq */
+.faq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.fq{border-bottom:1px solid var(--ln)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font:700 15px Montserrat}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary svg{width:20px;height:20px;flex:none;transition:transform .3s;color:var(--bl)}
+.fq[open] summary svg{transform:rotate(45deg)}
+.fq p{padding:0 40px 22px 0;font-size:15px;line-height:1.65;color:var(--mu);font-weight:300}
+.faq-g .btn{margin-top:24px}
+/* llamado final */
+.cta-f{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(120deg,#07122B,#0A2A6B);color:#fff;border-radius:22px;padding:64px 60px;text-align:center}
+.cta-f:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(39,196,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(39,196,255,.08) 1px,transparent 1px);background-size:40px 40px}
+.cta-f .h2{color:#fff;font-size:44px;max-width:780px;margin:0 auto}.cta-f .h2 em{color:var(--cy)}
+.cta-f .sub{color:#C3CEE3;margin:14px auto 0}
+.cta-f .bt{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.cta-f .btn{height:56px;padding:0 34px}
+/* mapa */
+.map-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:stretch}
+.map-i{background:var(--gr);border-radius:18px;padding:34px}
+.map-i ul{list-style:none;display:grid;gap:16px;margin-top:22px}
+.map-i li{display:flex;gap:12px;font-size:14.5px;line-height:1.45}
+.map-i li svg{width:20px;height:20px;flex:none;color:var(--bl);margin-top:1px}
+.map-i li b{display:block;font-weight:600}
+.map-f{border-radius:18px;overflow:hidden;min-height:340px;background:var(--gr2)}
+.map-f iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+/* pie */
+.foot{background:var(--nv);color:#AEB9CF;padding:10px 0 28px}
+.foot .logo{color:#fff}.foot .logo small{color:var(--cy)}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-top:54px}
+.foot p{font-size:14px;line-height:1.65;margin-top:18px;max-width:320px;font-weight:300}
+.foot h4{font:800 12px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+.foot ul{list-style:none;display:grid;gap:10px;font-size:14px;font-weight:300}
+.pay{display:flex;gap:8px;flex-wrap:wrap}
+.pay span{border:1px solid #24345A;padding:6px 10px;border-radius:6px;font:500 11px Inter;color:#E5E9F2}
+.fb{border-top:1px solid #1B2A4D;margin-top:50px;padding-top:22px;display:flex;justify-content:space-between;font-size:12px;color:#7F8AA3}
+.wa{position:sticky;bottom:18px;margin:-70px 18px 18px auto;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 25px -8px rgba(0,0,0,.4);z-index:6}
+.wa svg{width:28px;height:28px;color:#fff}
+/* ---------- ficha ---------- */
+.crumb{display:flex;gap:8px;font-size:12.5px;color:var(--mu);padding:26px 0 22px;flex-wrap:wrap}
+.crumb a{color:var(--mu);text-decoration:none}.crumb b{color:var(--ink);font-weight:600}
+.fx{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.fx-gal{position:sticky;top:100px;display:grid;grid-template-columns:76px 1fr;gap:12px}
+.fx-th{display:grid;gap:10px;align-content:start}
+.fx-th button{all:unset;cursor:pointer;aspect-ratio:1;border-radius:10px;overflow:hidden;outline:2px solid transparent;outline-offset:-2px;background:var(--gr)}
+.fx-th button.on{outline-color:var(--bl)}
+.fx-th img{width:100%;height:100%;object-fit:cover;display:block}
+.fx-main{position:relative;aspect-ratio:1;overflow:hidden;background:var(--gr);border-radius:18px}
+.fx-main img{width:100%;height:100%;object-fit:cover}
+.fx-tags{display:flex;gap:6px;flex-wrap:wrap}
+.fx-tags span{font:800 10px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--nv);padding:6px 10px;border-radius:5px}
+.fx-tags span.r{background:var(--bl)}
+.fx-info h1{font:900 36px/1.05 Montserrat;text-transform:uppercase;margin-top:14px;letter-spacing:-.01em}
+.fx-st{display:flex;align-items:center;gap:2px;color:#FBBC04;margin-top:10px}
+.fx-st svg{width:15px;height:15px}
+.fx-st a{margin-left:10px;font-size:12.5px;color:var(--mu)}
+.emb{margin-top:20px;border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.emb-r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid var(--ln)}
+.emb-r:first-child{border-top:0}
+.emb-r span{font:700 11px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.emb-r b{font:800 20px Montserrat}
+.emb-r.best{background:var(--bl);color:#fff}.emb-r.best span{color:#D3E2FA}.emb-r.best b{font-size:26px}
+.emb-r b.cu{font:600 14px Inter}
+.fx-lbl{font:800 11px Montserrat;letter-spacing:.16em;text-transform:uppercase;margin:22px 0 10px}
+.fx-op{display:flex;gap:8px;flex-wrap:wrap}
+.fx-op span{cursor:pointer;text-align:center;padding:10px 14px;border:1px solid #D3D9E4;border-radius:8px;font:600 13px Inter;background:#fff}
+.fx-op span.on{background:var(--nv);color:#fff;border-color:var(--nv)}
+.fx-buy{display:flex;gap:10px;margin-top:20px}
+.fx-buy .btn{flex:1;height:56px}
+.qty{display:flex;align-items:center;border:1px solid #D3D9E4;border-radius:8px}
+.qty button{all:unset;cursor:pointer;width:42px;height:54px;display:grid;place-items:center;font-size:18px}
+.qty b{min-width:22px;text-align:center;font-weight:600}
+.fx-wa{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13px;color:var(--ink);font-weight:500;text-decoration:none}
+.fx-wa svg{width:18px;height:18px;flex:none;color:#1DA851}
+.ent{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.ent div{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--ln);padding:12px;border-radius:12px}
+.ent svg{width:22px;height:22px;color:var(--bl);flex:none}
+.ent span{font-size:12px;color:var(--mu);line-height:1.4}
+.ent b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+.fx-nota{font-size:11.5px;color:var(--mu);margin-top:12px}
+.fx-acc{margin-top:18px;border-top:1px solid var(--ln)}
+.fx-bar{display:none}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:80px}
+/* aparición */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.mt,.ann-t,.band-t,.stack figure{animation:none}}
+/* ---------- celular (por ancho del sitio) ---------- */
+@container (max-width:760px){
+  .wrap{padding:0 16px}
+  .sec{padding:54px 0}
+  .h2{font-size:27px}
+  .sub{font-size:15px}
+  .head{margin-bottom:22px}
+  .hdr .wrap{height:64px;gap:12px}
+  .burger{display:block}
+  .logo{margin:0 auto;gap:8px}.logo img{width:40px;height:40px}.logo b{font-size:15px}.logo small{font-size:7.5px;letter-spacing:.2em}
+  .nav{display:none}.ico{margin-left:0;gap:12px}.ico .opt{display:none}
+  .hero{height:auto}
+  .hero .wrap{grid-template-columns:1fr;gap:0;padding-top:34px;padding-bottom:30px}
+  .hero .kick{font-size:10px;margin-bottom:8px}
+  .hero h1{font-size:30px}
+  .hero p{font-size:14px;margin-top:10px;line-height:1.5}
+  .hero .cta{margin-top:18px}.hero .cta .btn{height:46px;padding:0 20px;font-size:11px}.hero .cta .o{display:none}
+  .chips{display:none}
+  .stack{order:-1;height:250px;margin-bottom:22px}
+  .stack .f1{width:140px;height:175px;left:0;top:40px}
+  .stack .f2{width:165px;height:205px;left:calc(50% - 82px);top:8px}
+  .stack .f3{width:140px;height:175px;top:52px}
+  .stack figcaption{font-size:8px;padding:5px 8px;left:7px;bottom:7px}
+  .band{padding:14px 0}.band-t{gap:34px;animation-duration:26s}
+  .band-i i{width:36px;height:36px}.band-i i svg{width:17px;height:17px}
+  .band-i b{font-size:11px}.band-i small{font-size:11px}
+  .cats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px;margin-right:-16px;padding-right:16px}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{scroll-snap-align:start;border-radius:12px}
+  .cat div{left:10px;right:10px;bottom:10px}
+  .cat b{font-size:14px}.cat small{font-size:10px;margin-top:3px}
+  .cat span{width:26px;height:26px}.cat span svg{width:12px;height:12px}
+  .car{grid-template-columns:1fr;gap:18px}
+  .car-h{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+  .car-h .h2{font-size:24px}.car-h .sub,.car-h .link{display:none}
+  .car-h .cnt{font-size:12px;margin-bottom:6px}
+  .arr{margin-top:0}.arr button{width:38px;height:38px}
+  .trk{grid-auto-columns:64%;gap:10px;margin-right:-16px;padding-right:16px}
+  .card{padding:7px 7px 10px;border-radius:12px}.card .ph{border-radius:9px}
+  .card h3{font-size:12px;margin-top:9px}.card .lb{font-size:11px}.pr b{font-size:16px}.pr b s{font-size:11px;margin-left:4px}.pr .tr{font-size:11.5px;gap:5px}.pr .tr i{font-size:9px;padding:2px 5px}.pr .cu{font-size:11px}
+  .vp{height:36px;font-size:9.5px;margin-top:9px}
+  .tag{bottom:7px;left:7px;font-size:9px;padding:4px 7px}
+  .rib{font-size:9px;top:13px;right:-38px}
+  /* problema-solución celular: video vertical de fondo, texto al medio */
+  .ps{padding:110px 0}
+  .ps-bp{display:none}.ps-bm{display:block}
+  .ps .h2{font-size:28px}
+  .ps .sub{font-size:14px}
+  .ps-l{flex-direction:column;align-items:flex-start;gap:10px;margin:20px auto 0;width:max-content;max-width:100%}
+  .ps-l div{font-size:14px}
+  .ps .btn{width:100%}
+  .gsum{padding:14px 16px;gap:12px}
+  .gsum .gl{width:30px;height:30px}.gsum .gn{font-size:30px}
+  .gsum .btn{margin-left:0;width:100%}
+  .gr{width:280px}
+  .it-row{grid-template-columns:1fr;gap:22px}
+  .it-row.rev .it-img{order:0}
+  .it-row+.it-row{margin-top:54px}
+  .it-txt .btn{width:100%}
+  .faq-g{grid-template-columns:1fr;gap:30px}
+  .fq summary{font-size:14px}
+  .cta-f{padding:44px 20px;border-radius:18px}.cta-f .h2{font-size:27px}.cta-f .btn{width:100%;padding:0 16px}
+  .map-g{grid-template-columns:1fr;gap:16px}
+  .map-i{padding:24px}
+  .map-f,.map-f iframe{min-height:260px}
+  .fg{grid-template-columns:1fr 1fr;gap:32px}.fg>div:first-child{grid-column:1/-1}
+  .foot .logo{margin:0}
+  .fb{flex-direction:column;gap:6px}
+  /* ficha */
+  .crumb{padding:16px 0 12px;font-size:11.5px}
+  .fx{grid-template-columns:1fr;gap:20px}
+  .fx-gal{position:static;grid-template-columns:1fr}
+  .fx-th{grid-template-columns:repeat(4,1fr);order:2;gap:8px}
+  .fx-info h1{font-size:26px}
+  .ent{grid-template-columns:1fr}
+  .emb-r{padding:12px 14px}.emb-r b{font-size:17px}.emb-r.best b{font-size:22px}.emb-r b.cu{font-size:12.5px}.emb-r span{font-size:10px}
+  .fx-buy .btn{height:54px;font-size:12px;white-space:nowrap;padding:0 12px}
+  .g4{grid-template-columns:1fr 1fr;gap:10px}
+  .fx-bar{display:flex;position:sticky;bottom:0;z-index:7;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-top:1px solid var(--ln);padding:10px 16px;box-shadow:0 -8px 24px -12px rgba(0,0,0,.25)}
+  .fx-bar small{display:block;font-size:11px;color:var(--mu)}
+  .fx-bar b{font:800 17px Montserrat}
+  .fx-bar .btn{height:46px;padding:0 20px;font-size:11px}
+}
+.btn{border-radius:999px;background:var(--cy);color:#0B0B0B;text-align:center}.btn.k{background:#0B0B0B;color:#fff}.btn.o{color:#fff}
+.h2 em{color:var(--rd)}.h2{text-transform:none;letter-spacing:-.02em;line-height:1.08}
+.gris{background:#F7F7F5}
+.ch{text-align:center;margin-bottom:38px}.ch .sub{margin:12px auto 0}
+.pill{display:inline-block;background:var(--cy);color:#0B0B0B;font:800 11px Montserrat;letter-spacing:.06em;padding:7px 14px;border-radius:999px;margin-bottom:14px}
+.cen{text-align:center;margin-top:34px}
+.ann{background:#0B0B0B}.ann-r{display:flex;width:max-content;height:36px;align-items:center;animation:mq 40s linear infinite;font:600 12px Inter}.ann-r span{padding:0 26px;position:relative}.ann-r span:after{content:"";position:absolute;right:-2px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--cy)}
+.plaq{background:#000;align-self:flex-start;padding:10px 16px;border-radius:0 0 14px 14px;flex:none;position:relative;z-index:3}.plaq img{display:block;width:176px;height:auto}
+.nav{font-size:13.5px;letter-spacing:0;text-transform:none;font-weight:700;white-space:nowrap}
+.hdr .wrap{height:84px}.hb{height:44px;padding:0 20px;font-size:12px;letter-spacing:.02em;white-space:nowrap}.btn{letter-spacing:.01em;text-transform:none;font-size:14px}
+.cart b{background:var(--rd)}
+.hero{height:660px;background:#0B0B0B}.hero:before{z-index:1;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.6) 38%,rgba(0,0,0,.05) 70%);background-size:auto;mask-image:none}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 78%}
+.hero .wrap{display:flex;align-items:center;z-index:3}.htx{max-width:590px}.hero h1{text-transform:none;font-size:52px;line-height:1.06;letter-spacing:-.025em}.hero h1 em{color:var(--cy)}.hero p{color:#F1F1EE;font-weight:400;max-width:500px}
+.cams{position:absolute;inset:0;z-index:2;pointer-events:none}
+.det{position:absolute;border-radius:4px;--c:var(--cy);background:linear-gradient(var(--c) 0 0) 0 0/22px 2px,linear-gradient(var(--c) 0 0) 0 0/2px 22px,linear-gradient(var(--c) 0 0) 100% 0/22px 2px,linear-gradient(var(--c) 0 0) 100% 0/2px 22px,linear-gradient(var(--c) 0 0) 0 100%/22px 2px,linear-gradient(var(--c) 0 0) 0 100%/2px 22px,linear-gradient(var(--c) 0 0) 100% 100%/22px 2px,linear-gradient(var(--c) 0 0) 100% 100%/2px 22px;background-repeat:no-repeat;opacity:0;animation:det 9s infinite}
+.det i{position:absolute;left:0;top:-28px;background:var(--cy);color:#0B0B0B;font:700 11px Inter;font-style:normal;padding:4px 8px;border-radius:4px;white-space:nowrap}
+.d1{left:78%;top:44%;width:15%;height:38%}.d2{left:56%;top:46%;width:19%;height:30%;animation-delay:3s}.d3{left:50%;top:78%;width:30%;height:16%;animation-delay:6s}
+@keyframes det{0%{opacity:0;transform:scale(1.14)}5%,29%{opacity:1;transform:none}34%,100%{opacity:0;transform:none}}
+.rec{position:absolute;right:26px;top:24px;color:#fff;font:600 12px Inter;display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.55);padding:8px 13px;border-radius:999px}.rec b{width:9px;height:9px;border-radius:50%;background:#FF3B30;animation:bl 1.6s infinite}@keyframes bl{50%{opacity:.25}}
+.band{background:var(--cy);color:#0B0B0B}.band-i i{background:#0B0B0B;color:var(--cy)}.band-i b{letter-spacing:0;text-transform:none;font-size:15px}.band-i small{color:#3A3000;font-size:13px}
+.svc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.sv{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--ln);border-radius:18px;overflow:hidden}
+.sv img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.sv div{padding:16px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex:1}.sv b{font:800 15.5px/1.2 Montserrat;display:block}.sv small{font-size:12.5px;line-height:1.4;color:var(--mu);display:block;margin-top:5px}.sv i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--cy);display:grid;place-items:center}.sv i svg{width:15px;height:15px}
+.asoma{position:relative}.asoma .trk{grid-auto-columns:calc((100% - 48px)/3.6)}.asoma .arr{position:absolute;inset:40% -14px auto;justify-content:space-between;margin:0;pointer-events:none}.asoma .arr button{pointer-events:auto;background:#fff;border:0;box-shadow:0 6px 20px rgba(0,0,0,.16);color:#0B0B0B}
+.card{background:#fff;border:1px solid var(--ln);padding:12px 12px 16px}.card .ph img{object-fit:contain}.card .ph.cv img{object-fit:cover}.card h3{font-size:15px;min-height:39px}.card .lb{font-size:13px}.vp{border-radius:999px;text-transform:none;letter-spacing:0;font-size:13px;background:#0B0B0B}
+.fr{padding:60px 0 50px}.fr-c{display:flex;align-items:center;gap:20px;background:#FFF8DC;border:1px solid #F3E4A2;border-radius:18px;padding:26px 30px}.fr-c>i{flex:none;width:54px;height:54px;border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--rd)}.fr-c>i svg{width:26px}.fr-c b{font:800 21px/1.2 Montserrat;display:block}.fr-c span{font-size:14.5px;color:#4F4B3C;margin-top:5px;display:block}.fr-c .btn{margin-left:auto;flex:none}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.vt .h2{font-size:46px}.vt .btn{margin-top:28px}.vt-v{aspect-ratio:1;border-radius:22px;overflow:hidden}.vt-v video{width:100%;height:100%;object-fit:cover;display:block}
+.eq-c{position:relative;border-radius:24px;overflow:hidden;height:540px;isolation:isolate}.eq-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-2}.eq-c:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.72) 42%,rgba(0,0,0,.05) 75%)}.eq-t{height:100%;max-width:520px;padding:0 54px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#fff}.eq-t .h2{color:#fff}.eq-t p{margin:16px 0 26px;font-size:16px;line-height:1.65;color:#F0F0EC}
+.gsum{text-decoration:none;color:inherit;max-width:760px;margin:0 auto 34px}.gsum .btn{letter-spacing:0;text-transform:none;font-size:13px}
+.cif{padding:20px 0 90px}.cif-g{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--cy);border-bottom:1px solid var(--ln)}.cif-g div{text-align:center;padding:38px 18px}.cif-g div+div{border-left:1px solid var(--ln)}.cif-g b{font:900 54px/1 Montserrat;letter-spacing:-.04em;display:block}.cif-g b em{font-style:normal;color:var(--rd)}.cif-g span{font-size:14.5px;color:var(--mu);margin-top:10px;display:block;line-height:1.4}
+.filas{display:grid;gap:20px;max-width:1040px;margin:0 auto}.fi{display:grid;grid-template-columns:44% 1fr;background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--ln)}.fi:nth-child(even) .fi-v{order:2}.fi-v{aspect-ratio:1/.86;overflow:hidden}.fi-v video{width:100%;height:100%;object-fit:cover;display:block}.fi-t{padding:20px 56px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.fi-t .h2{font-size:32px}.fi-t p{font-size:15.5px;line-height:1.6;color:var(--mu);margin:12px 0 22px}.fi-t .btn{background:#fff;box-shadow:inset 0 0 0 1.5px #0B0B0B;height:46px}
+.tira img{width:270px;height:270px;object-fit:cover;border-radius:16px;display:block}
+.foot{background:#000}.foot li,.foot p{color:#C9C9C4}.pay span{border-color:#3A3A37}.fb{border-color:#2A2A28;color:#A3A39C}.foot h4{letter-spacing:0;text-transform:none;font-size:14px}
+.cta-f{background:var(--cy);color:#0B0B0B}.cta-f:before{display:none}.cta-f .h2{color:#0B0B0B}.cta-f .sub{color:#3A3000;font-weight:400}
+.sub,.fq p{font-weight:400}.map-i{background:#F7F7F5}.map-i li svg{color:var(--rd)}.faq-g .h2,.map-i .h2{font-size:34px}
+.emb-r.best{background:var(--cy);color:#0B0B0B}.emb-r.best span{color:#0B0B0B}.emb-r.best b.cu{font-size:16px;font-weight:800}.emb-r span,.fx-tags span{letter-spacing:0;text-transform:none;font-size:13px}.fx-tags span.r{background:#0B0B0B}.fx-info h1{text-transform:none}.fx-main{background:#fff;border:1px solid var(--ln)}.fx-main img{object-fit:contain}.ent svg{color:var(--rd)}
+@media (prefers-reduced-motion:reduce){.ann-r,.det{animation:none}}
+@container (max-width:1180px){.hb{display:none}.hdr .wrap{gap:20px}}
+@container (max-width:760px){
+ .ch{margin-bottom:24px}.hdr .wrap{height:62px;justify-content:space-between}.plaq{margin:0 auto;padding:7px 10px}.plaq img{width:118px}.cart{margin-left:0}
+ .hero{height:auto;min-height:600px;display:flex;align-items:flex-end}.hero:before{background:linear-gradient(0deg,rgba(0,0,0,.93) 0%,rgba(0,0,0,.8) 45%,rgba(0,0,0,0) 78%)}.hbg{height:72%;object-position:82% 60%}.hero .wrap{padding-top:270px;height:auto}.hero h1{font-size:31px}.hero p{font-size:15px}.hero .cta{width:100%}.hero .cta .btn{font-size:14px;width:100%;height:50px}
+ .d1{left:56%;top:16%;width:36%;height:24%}.d2{left:10%;top:20%;width:40%;height:18%}.d3{left:22%;top:41%;width:50%;height:9%}.rec{right:12px;top:12px;font-size:11px}
+ .svc{grid-template-columns:1fr 1fr;gap:10px}.sv:first-child{grid-column:1/-1}.sv:first-child img{aspect-ratio:1.9}.sv div{padding:12px}.sv b{font-size:14px}.sv i{display:none}.sv small{font-size:12px}
+ .asoma .trk{grid-auto-columns:64%}.asoma .arr{display:none}.card h3{font-size:13px;min-height:34px}
+ .fr{padding:36px 0}.fr-c{flex-wrap:wrap;padding:20px;gap:14px}.fr-c>i{width:44px;height:44px}.fr-c>div{flex:1}.fr-c b{font-size:17px}.fr-c .btn{width:100%;margin:0}
+ .vt{grid-template-columns:1fr 1fr;gap:14px}.vt .h2{font-size:21px}.vt .sub{font-size:13px;line-height:1.5;margin-top:10px}.vt .btn{margin-top:14px;height:auto;min-height:46px;padding:10px 14px;font-size:12.5px;width:100%}.vt-v{aspect-ratio:auto;height:100%;border-radius:16px}
+ .eq-c{height:540px;border-radius:18px}.eq-c img{height:60%;object-position:50% 100%}.eq-c{background:#000}.eq-c:after{background:linear-gradient(0deg,#000 42%,rgba(0,0,0,0) 72%)}.eq-t{padding:0 22px 26px;justify-content:flex-end}.eq-t p{font-size:14.5px;margin:10px 0 18px}
+ .cif{padding:0 0 54px}.cif-g{grid-template-columns:1fr 1fr}.cif-g div{padding:24px 10px}.cif-g div:nth-child(3){border-left:0}.cif-g div:nth-child(n+3){border-top:1px solid var(--ln)}.cif-g b{font-size:38px}.cif-g span{font-size:13px}
+ .filas{gap:12px}.fi{grid-template-columns:46% 1fr;border-radius:16px}.fi-v{aspect-ratio:auto;min-height:230px;position:relative}.fi-v video{position:absolute;inset:0}.fi-t{padding:16px 14px}.fi-t .h2{font-size:18px}.fi-t p{font-size:13px;line-height:1.45;margin:8px 0 12px}.fi-t .btn{height:40px;padding:0 14px;font-size:12px}
+ .tira img{width:180px;height:180px}.gsum .btn{width:100%}.faq-g .h2,.map-i .h2{font-size:27px}
+ .fx-buy .btn{white-space:normal}
+}
+.eq-c{display:grid;grid-template-columns:1fr 1fr;background:#0B0B0B}.eq-c img{position:static;order:2;object-position:50% 60%;min-height:0}.eq-c:after{display:none}.eq-t{max-width:none}
+.crumb{padding-top:36px}.foot li{overflow-wrap:anywhere}
+@container (max-width:760px){.eq-c{display:flex;flex-direction:column;height:auto}.eq-c img{height:300px;order:0}.eq-t{padding:24px 22px 28px}.d2{left:38%;top:30%;width:52%;height:15%}.d1{left:62%;top:26%;width:32%;height:20%}.d3{top:44%;left:12%;height:8%}.fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="al" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="gg" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></symbol>
+  <symbol id="fb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.6 15.5l.5-3.5h-3.3V9.8c0-1 .5-1.9 2-1.9h1.5v-3s-1.4-.2-2.700-.2c-2.700 0-4.500 1.600-4.500 4.600V12H7.100v3.500h3v8.400a12 12 0 0 0 3.700 0v-8.400z"/></symbol></defs>
+</svg>
+
+<div class="tool">
+  <b>PRAXIS<span>Doberman Seguridad · vista previa de tu web</span></b>
+  <div class="seg pg"><button data-v="home" class="on">Inicio</button><button data-v="ficha">Equipo</button></div>
+  <div class="seg">
+    <button data-m="pc" class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>PC</button>
+    <button data-m="mob"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Celular</button>
+  </div>
+</div>
+
+<div class="stage">
+<div class="device" id="device">
+ <div class="chrome"><i></i><i></i><i></i><div class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Vista previa de tu web</div></div>
+ <div class="screen" id="screen">
+ <div class="site">
+
+    <div class="ann ann2"><div class="ann-r" id="annr"></div></div>
+
+  <header class="hdr"><div class="wrap">
+    <svg class="burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <a class="plaq" href="#top" data-go="home" aria-label="Doberman Seguridad Inteligente"><img src="logo.png" alt="Doberman Seguridad Inteligente"></a>
+    <nav class="nav"><a href="#cats" data-go="home">Servicios</a><a href="#prods" data-go="home">Equipos</a><a href="#empresa" data-go="home">La empresa</a><a href="#accion" data-go="home">Trabajos</a><a href="#mapa" data-go="home">Contacto</a></nav>
+    <div class="ico">
+      <svg class="opt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>0</b></span>
+    </div>
+    <a class="btn hb" href="https://wa.me/5492215413080" target="_blank" rel="noopener">Pedir presupuesto</a>
+  </div></header>
+
+  <div id="home">
+  <!-- Banner: casa a lo ancho con las cámaras detectando -->
+  <section class="hero" id="top">
+    <img class="hbg" src="hero.jpg" alt="">
+    <div class="cams" aria-hidden="true">
+      <span class="det d1"><i>Acceso · Seguro</i></span><span class="det d2"><i>Interior · Seguro</i></span><span class="det d3"><i>Jardín · Seguro</i></span>
+      <span class="rec"><b></b>En vivo · Cámara 01</span>
+    </div>
+    <div class="wrap"><div class="htx">
+      <h1 class="rv">La seguridad de tu hogar y tu empresa, <em>en manos de especialistas</em></h1>
+      <p class="rv" style="--i:1">Diseñamos, instalamos y dejamos funcionando sistemas de cámaras, alarmas y cercos eléctricos en La Plata y alrededores.</p>
+      <div class="cta rv" style="--i:2"><a class="btn" href="https://wa.me/5492215413080" target="_blank" rel="noopener">Pedir presupuesto sin cargo</a><a class="btn o" href="#cats">Ver servicios</a></div>
+    </div></div>
+  </section>
+
+  <section class="band"><div class="band-t" id="band"></div></section>
+
+  <section class="sec" id="cats"><div class="wrap">
+    <div class="ch"><span class="pill">Nuestros servicios</span><div class="h2">Soluciones de <em>seguridad integral</em></div><p class="sub">Un sistema para cada espacio, instalado por nuestro equipo técnico.</p></div>
+    <div class="svc" id="svc"></div>
+  </div></section>
+
+  <section class="sec gris" id="prods"><div class="wrap">
+    <div class="ch"><span class="pill">Equipos</span><div class="h2">Lo que <em>instalamos</em></div><p class="sub">Trabajamos con Dahua, HiLook, Marshall y otras marcas líderes.</p></div>
+    <div class="asoma"><div class="trk" id="tN"></div><div class="arr" data-t="tN"><button type="button" data-d="-1" aria-label="Anterior"><svg><use href="#al"/></svg></button><button type="button" data-d="1" aria-label="Siguiente"><svg><use href="#ar"/></svg></button></div></div>
+    <div class="cen"><a class="btn k" href="#prods">Ver catálogo completo</a></div>
+  </div></section>
+
+  <section class="fr"><div class="wrap"><div class="fr-c rv">
+    <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h11l5 3-5 3H4zM7 14v5M4 19h6"/></svg></i>
+    <div><b>¿No sabés qué sistema necesita tu propiedad?</b><span>Contanos cómo es el lugar y te armamos una propuesta a medida, sin cargo.</span></div>
+    <a class="btn" href="https://wa.me/5492215413080" target="_blank" rel="noopener">Quiero asesoramiento</a>
+  </div></div></section>
+
+  <section class="sec" id="ps" style="padding-top:30px"><div class="wrap">
+    <div class="vt">
+      <div class="vt-t"><div class="h2 rv">¿Qué pasa en tu propiedad <em>cuando no estás?</em></div><p class="sub rv">Con un sistema Doberman lo ves desde el celular, en cualquier momento y desde donde estés. Si algo pasa, te enterás al instante.</p><a class="btn rv" href="https://wa.me/5492215413080" target="_blank" rel="noopener">Proteger mi propiedad</a></div>
+      <div class="vt-v"><video src="v-casa.mp4" poster="v-casa.jpg" autoplay muted loop playsinline></video></div>
+    </div>
+  </div></section>
+
+  <section class="eq" id="empresa"><div class="wrap"><div class="eq-c">
+    <img src="equipo.jpg" alt="Móvil y técnico de Doberman instalando una alarma vecinal">
+    <div class="eq-t"><div class="h2">Somos Doberman Seguridad S.R.L.</div><p>Desde 2015 nos especializamos en sistemas de seguridad para el hogar, el comercio y el barrio. Con técnicos y móviles propios, nos ocupamos de todo: desde el relevamiento hasta la puesta en marcha.</p><a class="btn o" href="#accion">Conocé nuestros trabajos</a></div>
+  </div></div></section>
+
+  <section class="sec" id="tst">
+    <div class="wrap"><div class="ch"><span class="pill">Opiniones reales</span><div class="h2">Lo que dicen <em>nuestros clientes</em></div></div>
+      <a class="gsum rv" href="https://www.facebook.com/dobermanseguridadinteligente/reviews" target="_blank" rel="noopener"><svg class="gl"><use href="#fb"/></svg><div class="gn">98 %</div><div class="gt"><b>nos recomienda en Facebook</b>Sobre 60 opiniones</div><span class="btn">Ver opiniones</span></a>
+    </div>
+    <div class="marq"><div class="mt" id="mt"></div></div>
+  </section>
+
+  <section class="cif"><div class="wrap"><div class="ch"><div class="h2">Por qué <em>elegirnos</em></div></div><div class="cif-g" id="cif"></div></div></section>
+
+  <section class="sec gris" id="accion"><div class="wrap">
+    <div class="ch"><span class="pill">Trabajos reales</span><div class="h2">Doberman <em>en acción</em></div></div>
+    <div class="filas" id="filas"></div>
+  </div></section>
+
+  <section class="sec" id="obras"><div class="wrap"><div class="ch"><div class="h2">Ya confiaron <em>en nosotros</em></div><p class="sub">Viviendas, comercios y barrios de toda la región.</p></div></div>
+    <div class="marq"><div class="mt tira" id="tira"></div></div>
+  </section>
+
+  <section class="sec" id="faq" style="padding-top:0"><div class="wrap faq-g">
+    <div><div class="h2">Preguntas <em>frecuentes</em></div><p class="sub">Si tu consulta no está acá, nuestro equipo te responde por WhatsApp.</p><a class="btn k" href="https://wa.me/5492215413080" target="_blank" rel="noopener">Hacer una consulta</a></div>
+    <div id="fq"></div>
+  </div></section>
+
+  <section style="padding-bottom:84px"><div class="wrap"><div class="cta-f rv">
+    <div class="h2">Empezá a vivir más tranquilo</div><p class="sub">Coordinamos una visita y te pasamos un presupuesto sin cargo.</p>
+    <div class="bt"><a class="btn k" href="https://wa.me/5492215413080" target="_blank" rel="noopener">Pedir presupuesto por WhatsApp</a></div>
+  </div></div></section>
+
+  <section class="sec" id="mapa" style="padding-top:0"><div class="wrap map-g">
+    <div class="map-i"><div class="h2">Dónde <em>trabajamos</em></div><ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><b>La Plata y alrededores</b>Tolosa, Gonnet, City Bell, Villa Elisa, Los Hornos, Ensenada, Berisso, Hudson, Quilmes y CABA</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg><span><b>WhatsApp</b>221 541-3080</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/></svg><span><b>Instagram</b>@dobermanseguridadinteligente</span></li>
+    </ul></div>
+    <div class="map-f"><iframe title="La Plata" loading="lazy" src="https://maps.google.com/maps?q=La+Plata,+Buenos+Aires&z=11&output=embed"></iframe></div>
+  </div></section>
+  </div>
+
+  <main id="ficha" hidden><div class="wrap">
+    <div class="crumb"><a href="#top" data-go="home">Inicio</a><span>/</span><a href="#prods" data-go="home">Equipos</a><span>/</span><b id="fxName2">Equipo</b></div>
+    <div class="fx">
+      <div class="fx-gal" style="grid-template-columns:1fr"><div class="fx-main"><img id="fxImg" src="p-dvr.jpg" alt=""></div></div>
+      <div class="fx-info">
+        <div class="fx-tags"><span class="r">Instalación profesional</span></div>
+        <h1 id="fxName">Equipo</h1>
+        <p class="sub" id="fxLb" style="margin-top:8px"></p>
+        <div class="emb"><div class="emb-r"><span>Precio</span><b>$000.000</b></div><div class="emb-r best"><span>Con instalación</span><b class="cu">Presupuesto sin cargo</b></div><div class="emb-r"><span>En cuotas</span><b class="cu">Consultá opciones</b></div></div>
+        <div class="fx-buy"><a class="btn" href="https://wa.me/5492215413080" target="_blank" rel="noopener">Pedir presupuesto con instalación</a></div>
+        <div class="fx-buy" style="margin-top:10px"><a class="btn k" href="#ficha">Comprar solo el equipo</a></div>
+        <div class="ent">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 6a4 4 0 0 0 5 5l-9 9-4-4 9-9"/></svg><span><b>Técnicos propios</b>Lo instalamos y te enseñamos a usarlo</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Respaldo de empresa</b>Más de 10 años en seguridad</span></div>
+        </div>
+        <div class="fx-acc"><details class="fq" open><summary>Descripción<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></summary><p>Acá va la descripción del equipo: qué protege, qué incluye y cómo se instala.</p></details></div>
+      </div>
+    </div>
+    <div class="ch" style="margin-top:70px"><div class="h2">Completá <em>tu sistema</em></div></div>
+    <div class="g4" id="g4"></div>
+  </div></main>
+
+  <footer class="foot"><div class="wrap">
+    <div class="fg">
+      <div><img src="logo.png" alt="Doberman Seguridad Inteligente" style="width:230px;display:block"><p>Doberman Seguridad S.R.L. Sistemas de seguridad para el hogar, el comercio y el barrio.</p></div>
+      <div><h4>Servicios</h4><ul><li>Cámaras</li><li>Alarmas domiciliarias</li><li>Alarmas vecinales</li><li>Cercos eléctricos</li><li>Control de acceso</li></ul></div>
+      <div><h4>Contacto</h4><ul><li>WhatsApp 221 541-3080</li><li>@dobermanseguridadinteligente</li><li>La Plata, Buenos Aires</li></ul></div>
+      <div><h4>Medios de pago</h4><div class="pay"><span>Visa</span><span>Mastercard</span><span>Transferencia</span></div></div>
+    </div>
+    <div class="fb"><span>© 2026 Doberman Seguridad S.R.L.</span><span>Diseño y desarrollo: PRAXIS</span></div>
+  </div></footer>
+  <a class="wa" href="https://wa.me/5492215413080" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.4z"/></svg></a>
+ </div></div></div></div>
+<script>
+document.documentElement.classList.add('js');
+const $=id=>document.getElementById(id),W='https://wa.me/5492215413080';
+const A=['Presupuesto sin cargo','Técnicos propios','Más de 10 años de experiencia','La Plata y alrededores','Hogar, comercio y barrio'].map(x=>`<span>${x}</span>`).join('');$('annr').innerHTML=A.repeat(6);
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const B=[['Presupuesto sin cargo','Te asesoramos según tu propiedad','<path d="M6 3h9l4 4v14H6zM9 12h6M9 16h6"/>'],['Instalación profesional','Con técnicos y móviles propios','<path d="M14 6a4 4 0 0 0 5 5l-9 9-4-4 9-9"/>'],['Más de 10 años','Especialistas en seguridad','<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>'],['Controlalo desde el celular','Cámaras y alarmas en tu mano','<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>'],['Todos los medios de pago','Tarjetas y transferencia','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>']];
+const bi=B.map(b=>`<div class="band-i"><i>${ic(b[2])}</i><div><b>${b[0]}</b><small>${b[1]}</small></div></div>`).join('');$('band').innerHTML=bi.repeat(4);
+$('svc').innerHTML=[['c-cam','Cámaras','Vigilancia para hogar y comercio'],['c-alarma','Alarmas','Domiciliarias, con aviso al celular'],['c-vecinal','Alarmas vecinales','Sin abono mensual'],['c-cerco','Cercos eléctricos','Con central y alarma'],['p-cerradura','Control de acceso','Cerraduras inteligentes']].map((s,i)=>`<a class="sv rv" style="--i:${i}" href="#prods"><img src="${s[0]}.jpg" alt="${s[1]}"><div><p><b>${s[1]}</b><small>${s[2]}</small></p><i><svg><use href="#ar"/></svg></i></div></a>`).join('');
+const P=[['p-dvr','Kit de 4 cámaras con grabador','Dahua'],['p-vecinal','Alarma vecinal completa','Cámaras, sirenas y reflectores',1],['p-cerradura','Cerradura inteligente','Reconocimiento facial y clave',1],['p-cerco','Central para cerco eléctrico','Con alarma ante cortes',1],['p-dom2','Cámaras domo y exterior','Dahua'],['p-domo','Cámara domo','HiLook'],['p-vec2','Central de alarma vecinal','Con sirenas y luces LED',1],['p-robot','Cámara robótica WiFi','Gira y se maneja del celular',1],['p-humo','Detector de humo','Sica']];
+const card=(p,k)=>`<a class="card rv" style="--i:${k%4}" href="#producto" data-p="${P.indexOf(p)}"><div class="ph${p[3]?' cv':''}"><img src="${p[0]}.jpg" alt="${p[1]}"></div><h3>${p[1]}</h3><div class="lb">${p[2]}</div><div class="pr"><b>$000.000</b></div><span class="vp">Ver equipo<svg><use href="#ar"/></svg></span></a>`;
+$('tN').innerHTML=P.map(card).join('');$('g4').innerHTML=[P[1],P[2],P[5],P[8]].map(card).join('');
+document.querySelectorAll('.arr').forEach(a=>{const t=$(a.dataset.t);a.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const w=t.children[0].getBoundingClientRect().width+16,max=t.scrollWidth-t.clientWidth;let x=t.scrollLeft+ +b.dataset.d*w;if(t.scrollLeft>=max-5&&b.dataset.d>0)x=0;if(t.scrollLeft<5&&b.dataset.d<0)x=max;t.scrollTo({left:x,behavior:'smooth'})}))});
+const R=[['Paulo M.','2021','Súper eficiente y la atención fue excelente, el producto muy bueno y la cuadrilla de instaladores muy capacitados.'],['Walter U.','2020','Muy buen servicio, destacable profesionalismo y atención. Los equipos, diez puntos. ¡Recomendable 100 %!'],['Cecilia B.','2021','¡Impecable todo! La atención, el trabajo y el resultado final, perfectos. Estamos muy agradecidos.'],['Andrea D.','2021','La rapidez y eficiencia en el trabajo. Quedaron súper nítidas y un trabajo genial.'],['Hugo L.','2021','Muy buena atención y el trabajo impecable. Súper recomendados.'],['Virginia B.','2019','Excelente atención e instalación. Muy recomendable, buena predisposición del personal.'],['Florencia B.','2020','Muy responsables, cumplen con el producto solicitado y lo acordado. Y el personal, muy amable.'],['Esther S.','2021','Una empresa que cumple y su atención es excelente.']];
+const T=R.map(r=>`<div class="gr"><div class="gr-h"><i style="background:#0B0B0B">${r[0][0]}</i><div><b>${r[0]}</b><small>Recomienda Doberman · ${r[1]}</small></div><svg class="g"><use href="#fb"/></svg></div><p>${r[2]}</p></div>`).join('');$('mt').innerHTML=T+T;
+$('cif').innerHTML=[['<em>+</em>10','años en seguridad electrónica'],['98<em>%</em>','de recomendación en Facebook'],['60','opiniones reales en Facebook'],['<em>+</em>16 mil','personas nos siguen en Facebook']].map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+$('filas').innerHTML=[['cerradura','Tu puerta te reconoce','Cerraduras inteligentes con reconocimiento facial. Ves quién llega antes de abrir.'],['vecinal','Un barrio entero conectado','Alarmas vecinales con sirena, luces LED y cámaras. Sin abono mensual.'],['comercio','Tu comercio, siempre a la vista','Cámaras para clubes, locales y oficinas, instaladas sin frenar tu actividad.']].map(f=>`<div class="fi rv"><div class="fi-v"><video src="v-${f[0]}.mp4" poster="v-${f[0]}.jpg" autoplay muted loop playsinline></video></div><div class="fi-t"><div class="h2">${f[1]}</div><p>${f[2]}</p><a class="btn" href="${W}" target="_blank" rel="noopener">Consultar</a></div></div>`).join('');
+const ti=[1,2,7,3,4,8,5,10,9,6].map(n=>`<img src="t${n}.jpg" alt="Trabajo de Doberman">`).join('');$('tira').innerHTML=ti+ti;
+$('fq').innerHTML=[['¿El presupuesto tiene costo?','No. Te asesoramos y te pasamos el presupuesto sin cargo.'],['¿En qué zonas trabajan?','En La Plata y alrededores: Tolosa, Gonnet, City Bell, Villa Elisa, Los Hornos, Ensenada, Berisso, Hudson, Quilmes y CABA.'],['¿Ustedes hacen la instalación?','Sí. La hace nuestro equipo técnico, que además te deja el sistema funcionando y te enseña a usarlo.'],['¿Puedo ver las cámaras desde el celular?','Sí. Configuramos el sistema para que las veas en vivo desde donde estés.'],['¿La alarma vecinal tiene abono mensual?','No. Nuestras alarmas vecinales funcionan sin abono mensual.']].map((f,i)=>`<details class="fq"${i?'':' open'}><summary>${f[0]}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></summary><p>${f[1]}</p></details>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function vista(v,i){const f=v==='ficha';$('home').hidden=f;$('ficha').hidden=!f;document.querySelectorAll('.seg.pg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(f){const p=P[i||0];$('fxName').textContent=$('fxName2').textContent=p[1];$('fxLb').textContent=p[2];$('fxImg').src=p[0]+'.jpg'}document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));$('screen').scrollTo({top:0,behavior:'instant'})}
+document.addEventListener('click',e=>{const c=e.target.closest('a.card');if(c){e.preventDefault();vista('ficha',+c.dataset.p);return}
+ const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(a.dataset.go&&$('home').hidden)vista('home');const el=$(a.getAttribute('href').slice(1));if(el&&!$('home').hidden)requestAnimationFrame(()=>{const s=$('screen');s.scrollTo({top:a.getAttribute('href')==='#top'?0:s.scrollTop+el.getBoundingClientRect().top-s.getBoundingClientRect().top-90,behavior:'smooth'})})});
+document.querySelectorAll('.seg.pg button').forEach(b=>b.addEventListener('click',()=>vista(b.dataset.v)));
+const dev=$('device');document.querySelectorAll('.seg:not(.pg) button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg:not(.pg) button').forEach(x=>x.classList.toggle('on',x===b));dev.classList.toggle('mob',b.dataset.m==='mob');$('screen').scrollTop=0}));
+if(location.hash.includes('celular'))document.querySelector('[data-m=mob]').click();
+</script>
+</body>
+</html>
